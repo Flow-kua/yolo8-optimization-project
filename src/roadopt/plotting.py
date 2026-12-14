@@ -1,0 +1,138 @@
+"""真实叠框、优化曲线和指标表。"""
+import csv
+import os
+from pathlib import Path
+from statistics import mean, stdev
+
+from PIL import Image, ImageDraw
+
+from roadopt.io import load_json, save_json
+from roadopt.metrics import Outcome
+
+
+COLORS = {Outcome.TP: "#22c55e", Outcome.FP: "#fb5b5b", Outcome.IGNORED: "#ffda52"}
+
+
+def overlay_examples(matches, path, limit=8):
+    path.mkdir(parents=True, exist_ok=True)
+    first = [next((row for row in matches if condition(row)), None) for condition in (
+        lambda row: any(match.outcome == Outcome.FP for match in row[1]),
+        lambda row: bool(row[2]),
+        lambda row: len(row[0].ground_truth) >= 2,
+        lambda row: not row[0].ground_truth,
+        lambda row: any(match.outcome == Outcome.TP for match in row[1]),
+    )]
+    selected = {row[0].image_id: row for row in first + matches if row is not None}
+    for image_id, (sample, detections, missed) in list(selected.items())[:limit]:
+        with Image.open(sample.image) as source:
+            image = source.convert("RGB")
+        draw = ImageDraw.Draw(image)
+        for box in sample.ground_truth:
+            draw.rectangle(box, outline="#54caff", width=2)
+        for idx in missed:
+            x, y, _, _ = sample.ground_truth[idx]
+            draw.text((x, y), "FN", fill="#54caff", stroke_width=1, stroke_fill="black")
+        for match in detections:
+            box = match.detection.box
+            color = COLORS[match.outcome]
+            draw.rectangle(box, outline=color, width=2)
+            draw.text((box[0], max(0, box[1] - 12)), f"{match.outcome.upper()} {match.detection.confidence:.2f}",
+                      fill=color, stroke_width=1, stroke_fill="black")
+        draw.text((8, 8), "Cyan: GT/FN   Green: TP   Red: FP   Yellow: ignored",
+                  fill="white", stroke_width=2, stroke_fill="black")
+        image.save(path / f"{image_id}.png")
+
+
+def build_report(root):
+    root = Path(root)
+    os.environ.setdefault("MPLCONFIGDIR", str(root.parent / ".mplconfig"))
+    import matplotlib
+
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+    import numpy as np
+
+    scenarios = sorted((path.parent for path in root.glob("*/*/trials.csv")))
+    if not scenarios:
+        raise ValueError("No real trials found. Run grid, random or ablation first.")
+    report = root / "report"
+    report.mkdir(parents=True, exist_ok=True)
+    records = []
+    baseline = load_json(root / "baseline.json") if (root / "baseline.json").is_file() else None
+    if baseline:
+        records.append({"algorithm": "B0", "seed": "", "status": "baseline", **baseline["evaluation"]})
+    fig, axis = plt.subplots(figsize=(8.2, 4.7), layout="constrained")
+    lines = 0
+    for path in scenarios:
+        method, seed = path.parent.name, path.name
+        run = load_json(path / "runtime.json")
+        best = load_json(path / "best_optimization_metrics.json")
+        records.append({"algorithm": method, "seed": seed, "status": run["status"], **(best or {})})
+        best_so_far = float("nan")
+        calls, curve = [], []
+        with (path / "trials.csv").open(newline="") as file:
+            rows = list(csv.DictReader(file))
+        for trial in rows:
+            if trial["status"] == "ok" and trial["feasible"] == "True":
+                fp = float(trial["fp_per_image"])
+                best_so_far = min(best_so_far, fp) if np.isfinite(best_so_far) else fp
+            calls.append(int(trial["trial"]))
+            curve.append(best_so_far)
+        if np.isfinite(curve).any():
+            axis.step(calls, curve, where="post", label=f"{method}/{seed}")
+            lines += 1
+        if method == "grid" and rows and all(row["status"] == "ok" for row in rows):
+            heatmap(path / "trials.csv", report / "grid_heatmap.png", plt, np)
+    if lines:
+        axis.set(xlabel="Objective evaluations", ylabel="Best feasible FP / image",
+                 title="Pilot experiment on the optimization split")
+        axis.legend(fontsize=7, ncols=2)
+        axis.grid(alpha=0.2)
+        fig.savefig(report / "search_curves.png", dpi=160)
+    plt.close(fig)
+    final = root / "test.json"
+    if final.is_file():
+        for row in load_json(final)["evaluations"]:
+            records.append({"algorithm": f"test/{row['id']}", "seed": "", "status": "locked-test",
+                            **row["evaluation"]})
+    columns = list(dict.fromkeys(key for row in records for key in row))
+    with (report / "metrics.csv").open("w", newline="", encoding="utf-8") as file:
+        writer = csv.DictWriter(file, fieldnames=columns)
+        writer.writeheader()
+        writer.writerows(records)
+    repeats = {}
+    for method in sorted({row["algorithm"] for row in records} - {"B0"}):
+        if method.startswith("test/"):
+            continue
+        rows = [row for row in records if row["algorithm"] == method]
+        success = [row for row in rows if row["status"] == "feasible"]
+        repeat = {"runs": len(rows), "feasible_runs": len(success), "feasible_rate": len(success) / len(rows)}
+        for metric in ("fp_per_image", "recall", "precision", "f1"):
+            data = [row[metric] for row in success]
+            repeat[metric] = {"mean": mean(data) if data else None, "sample_std": stdev(data) if len(data) > 1 else None}
+        repeats[method] = repeat
+    save_json(report / "repeats.json", repeats)
+    return report
+
+
+def heatmap(source, destination, plt, np):
+    with source.open(newline="") as file:
+        rows = list(csv.DictReader(file))
+    conf = sorted({float(row["confidence"]) for row in rows})
+    nms = sorted({float(row["nms_iou"]) for row in rows})
+    values = np.full((len(nms), len(conf)), np.nan)
+    for row in rows:
+        if row["feasible"] == "True":
+            values[nms.index(float(row["nms_iou"])), conf.index(float(row["confidence"]))] = float(row["fp_per_image"])
+    if np.isnan(values).all():
+        return
+    fig, axis = plt.subplots(figsize=(6.5, 4.2), layout="constrained")
+    color = plt.get_cmap("viridis").with_extremes(bad="#dadada")
+    plot = axis.imshow(values, origin="lower", cmap=color, aspect="auto")
+    axis.set(xlabel="Confidence threshold", ylabel="NMS IoU threshold",
+             title="Grid FP / image (gray = infeasible)")
+    axis.set_xticks(range(len(conf)), [f"{x:.2f}" for x in conf])
+    axis.set_yticks(range(len(nms)), [f"{x:.2f}" for x in nms])
+    fig.colorbar(plot, ax=axis, label="FP / image")
+    fig.savefig(destination, dpi=160)
+    plt.close(fig)

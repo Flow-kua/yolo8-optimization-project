@@ -1,0 +1,250 @@
+{
+  "dataset": "kitti-2d-object-train",
+  "split": "test",
+  "seed": 2026,
+  "labels_url": "https://s3.eu-central-1.amazonaws.com/avg-kitti/data_object_label_2.zip",
+  "images_url": "https://s3.eu-central-1.amazonaws.com/avg-kitti/data_object_image_2.zip",
+  "labels_archive_sha256": "4efc76220d867e1c31bb980bbf8cbc02599f02a9cb4350effa98dbb04aaed880",
+  "images": [
+    {
+      "id": "000003",
+      "pedestrians": 0
+    },
+    {
+      "id": "000197",
+      "pedestrians": 0
+    },
+    {
+      "id": "000235",
+      "pedestrians": 0
+    },
+    {
+      "id": "000245",
+      "pedestrians": 0
+    },
+    {
+      "id": "000443",
+      "pedestrians": 0
+    },
+    {
+      "id": "000450",
+      "pedestrians": 0
+    },
+    {
+      "id": "000504",
+      "pedestrians": 0
+    },
+    {
+      "id": "000679",
+      "pedestrians": 2
+    },
+    {
+      "id": "000765",
+      "pedestrians": 0
+    },
+    {
+      "id": "000817",
+      "pedestrians": 0
+    },
+    {
+      "id": "001180",
+      "pedestrians": 3
+    },
+    {
+      "id": "001344",
+      "pedestrians": 0
+    },
+    {
+      "id": "001363",
+      "pedestrians": 0
+    },
+    {
+      "id": "001482",
+      "pedestrians": 0
+    },
+    {
+      "id": "001745",
+      "pedestrians": 0
+    },
+    {
+      "id": "001967",
+      "pedestrians": 0
+    },
+    {
+      "id": "002032",
+      "pedestrians": 0
+    },
+    {
+      "id": "002178",
+      "pedestrians": 1
+    },
+    {
+      "id": "002406",
+      "pedestrians": 0
+    },
+    {
+      "id": "002757",
+      "pedestrians": 0
+    },
+    {
+      "id": "002765",
+      "pedestrians": 0
+    },
+    {
+      "id": "002968",
+      "pedestrians": 0
+    },
+    {
+      "id": "002983",
+      "pedestrians": 0
+    },
+    {
+      "id": "003102",
+      "pedestrians": 1
+    },
+    {
+      "id": "003111",
+      "pedestrians": 0
+    },
+    {
+      "id": "003186",
+      "pedestrians": 0
+    },
+    {
+      "id": "003452",
+      "pedestrians": 0
+    },
+    {
+      "id": "003491",
+      "pedestrians": 1
+    },
+    {
+      "id": "003648",
+      "pedestrians": 0
+    },
+    {
+      "id": "003696",
+      "pedestrians": 1
+    },
+    {
+      "id": "003869",
+      "pedestrians": 0
+    },
+    {
+      "id": "004154",
+      "pedestrians": 0
+    },
+    {
+      "id": "004248",
+      "pedestrians": 0
+    },
+    {
+      "id": "004383",
+      "pedestrians": 0
+    },
+    {
+      "id": "004673",
+      "pedestrians": 0
+    },
+    {
+      "id": "004772",
+      "pedestrians": 1
+    },
+    {
+      "id": "004789",
+      "pedestrians": 0
+    },
+    {
+      "id": "004855",
+      "pedestrians": 1
+    },
+    {
+      "id": "005060",
+      "pedestrians": 0
+    },
+    {
+      "id": "005351",
+      "pedestrians": 0
+    },
+    {
+      "id": "005415",
+      "pedestrians": 0
+    },
+    {
+      "id": "005692",
+      "pedestrians": 6
+    },
+    {
+      "id": "005724",
+      "pedestrians": 1
+    },
+    {
+      "id": "005741",
+      "pedestrians": 0
+    },
+    {
+      "id": "006174",
+      "pedestrians": 2
+    },
+    {
+      "id": "006269",
+      "pedestrians": 0
+    },
+    {
+      "id": "006295",
+      "pedestrians": 0
+    },
+    {
+      "id": "006390",
+      "pedestrians": 1
+    },
+    {
+      "id": "006395",
+      "pedestrians": 8
+    },
+    {
+      "id": "006455",
+      "pedestrians": 0
+    },
+    {
+      "id": "006589",
+      "pedestrians": 2
+    },
+    {
+      "id": "006853",
+      "pedestrians": 0
+    },
+    {
+      "id": "006882",
+      "pedestrians": 0
+    },
+    {
+      "id": "006912",
+      "pedestrians": 0
+    },
+    {
+      "id": "006928",
+      "pedestrians": 0
+    },
+    {
+      "id": "006938",
+      "pedestrians": 0
+    },
+    {
+      "id": "007071",
+      "pedestrians": 0
+    },
+    {
+      "id": "007170",
+      "pedestrians": 0
+    },
+    {
+      "id": "007180",
+      "pedestrians": 0
+    },
+    {
+      "id": "007275",
+      "pedestrians": 0
+    }
+  ]
+}

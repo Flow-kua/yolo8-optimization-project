@@ -1,0 +1,250 @@
+{
+  "dataset": "kitti-2d-object-train",
+  "split": "optimization",
+  "seed": 2026,
+  "labels_url": "https://s3.eu-central-1.amazonaws.com/avg-kitti/data_object_label_2.zip",
+  "images_url": "https://s3.eu-central-1.amazonaws.com/avg-kitti/data_object_image_2.zip",
+  "labels_archive_sha256": "4efc76220d867e1c31bb980bbf8cbc02599f02a9cb4350effa98dbb04aaed880",
+  "images": [
+    {
+      "id": "000015",
+      "pedestrians": 4
+    },
+    {
+      "id": "000091",
+      "pedestrians": 0
+    },
+    {
+      "id": "000162",
+      "pedestrians": 0
+    },
+    {
+      "id": "000266",
+      "pedestrians": 2
+    },
+    {
+      "id": "000336",
+      "pedestrians": 10
+    },
+    {
+      "id": "000605",
+      "pedestrians": 0
+    },
+    {
+      "id": "000653",
+      "pedestrians": 0
+    },
+    {
+      "id": "000654",
+      "pedestrians": 0
+    },
+    {
+      "id": "000667",
+      "pedestrians": 0
+    },
+    {
+      "id": "000673",
+      "pedestrians": 0
+    },
+    {
+      "id": "000709",
+      "pedestrians": 0
+    },
+    {
+      "id": "000776",
+      "pedestrians": 0
+    },
+    {
+      "id": "001051",
+      "pedestrians": 0
+    },
+    {
+      "id": "001126",
+      "pedestrians": 0
+    },
+    {
+      "id": "001166",
+      "pedestrians": 0
+    },
+    {
+      "id": "001502",
+      "pedestrians": 0
+    },
+    {
+      "id": "001823",
+      "pedestrians": 0
+    },
+    {
+      "id": "001886",
+      "pedestrians": 0
+    },
+    {
+      "id": "002057",
+      "pedestrians": 0
+    },
+    {
+      "id": "002068",
+      "pedestrians": 0
+    },
+    {
+      "id": "002091",
+      "pedestrians": 1
+    },
+    {
+      "id": "002092",
+      "pedestrians": 0
+    },
+    {
+      "id": "002120",
+      "pedestrians": 0
+    },
+    {
+      "id": "002228",
+      "pedestrians": 0
+    },
+    {
+      "id": "002345",
+      "pedestrians": 1
+    },
+    {
+      "id": "002591",
+      "pedestrians": 0
+    },
+    {
+      "id": "002660",
+      "pedestrians": 0
+    },
+    {
+      "id": "002830",
+      "pedestrians": 0
+    },
+    {
+      "id": "002875",
+      "pedestrians": 1
+    },
+    {
+      "id": "002895",
+      "pedestrians": 0
+    },
+    {
+      "id": "003025",
+      "pedestrians": 0
+    },
+    {
+      "id": "003095",
+      "pedestrians": 1
+    },
+    {
+      "id": "003299",
+      "pedestrians": 0
+    },
+    {
+      "id": "003323",
+      "pedestrians": 2
+    },
+    {
+      "id": "003460",
+      "pedestrians": 0
+    },
+    {
+      "id": "003597",
+      "pedestrians": 0
+    },
+    {
+      "id": "003606",
+      "pedestrians": 0
+    },
+    {
+      "id": "003737",
+      "pedestrians": 1
+    },
+    {
+      "id": "003851",
+      "pedestrians": 0
+    },
+    {
+      "id": "004022",
+      "pedestrians": 1
+    },
+    {
+      "id": "004155",
+      "pedestrians": 0
+    },
+    {
+      "id": "004174",
+      "pedestrians": 0
+    },
+    {
+      "id": "004402",
+      "pedestrians": 0
+    },
+    {
+      "id": "004792",
+      "pedestrians": 0
+    },
+    {
+      "id": "005057",
+      "pedestrians": 0
+    },
+    {
+      "id": "005198",
+      "pedestrians": 0
+    },
+    {
+      "id": "005209",
+      "pedestrians": 0
+    },
+    {
+      "id": "005411",
+      "pedestrians": 0
+    },
+    {
+      "id": "005523",
+      "pedestrians": 2
+    },
+    {
+      "id": "005853",
+      "pedestrians": 1
+    },
+    {
+      "id": "006026",
+      "pedestrians": 0
+    },
+    {
+      "id": "006293",
+      "pedestrians": 1
+    },
+    {
+      "id": "006562",
+      "pedestrians": 0
+    },
+    {
+      "id": "006651",
+      "pedestrians": 0
+    },
+    {
+      "id": "006899",
+      "pedestrians": 0
+    },
+    {
+      "id": "007232",
+      "pedestrians": 0
+    },
+    {
+      "id": "007260",
+      "pedestrians": 3
+    },
+    {
+      "id": "007317",
+      "pedestrians": 0
+    },
+    {
+      "id": "007434",
+      "pedestrians": 0
+    },
+    {
+      "id": "007479",
+      "pedestrians": 0
+    }
+  ]
+}

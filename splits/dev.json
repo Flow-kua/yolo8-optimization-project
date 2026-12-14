@@ -1,0 +1,250 @@
+{
+  "dataset": "kitti-2d-object-train",
+  "split": "dev",
+  "seed": 2026,
+  "labels_url": "https://s3.eu-central-1.amazonaws.com/avg-kitti/data_object_label_2.zip",
+  "images_url": "https://s3.eu-central-1.amazonaws.com/avg-kitti/data_object_image_2.zip",
+  "labels_archive_sha256": "4efc76220d867e1c31bb980bbf8cbc02599f02a9cb4350effa98dbb04aaed880",
+  "images": [
+    {
+      "id": "000355",
+      "pedestrians": 0
+    },
+    {
+      "id": "000448",
+      "pedestrians": 2
+    },
+    {
+      "id": "000634",
+      "pedestrians": 0
+    },
+    {
+      "id": "000646",
+      "pedestrians": 1
+    },
+    {
+      "id": "001015",
+      "pedestrians": 2
+    },
+    {
+      "id": "001228",
+      "pedestrians": 1
+    },
+    {
+      "id": "001435",
+      "pedestrians": 0
+    },
+    {
+      "id": "001455",
+      "pedestrians": 0
+    },
+    {
+      "id": "001509",
+      "pedestrians": 1
+    },
+    {
+      "id": "001679",
+      "pedestrians": 0
+    },
+    {
+      "id": "001690",
+      "pedestrians": 0
+    },
+    {
+      "id": "001748",
+      "pedestrians": 1
+    },
+    {
+      "id": "001893",
+      "pedestrians": 0
+    },
+    {
+      "id": "002121",
+      "pedestrians": 0
+    },
+    {
+      "id": "002198",
+      "pedestrians": 0
+    },
+    {
+      "id": "002205",
+      "pedestrians": 0
+    },
+    {
+      "id": "002426",
+      "pedestrians": 0
+    },
+    {
+      "id": "002547",
+      "pedestrians": 0
+    },
+    {
+      "id": "002575",
+      "pedestrians": 0
+    },
+    {
+      "id": "002695",
+      "pedestrians": 0
+    },
+    {
+      "id": "002722",
+      "pedestrians": 0
+    },
+    {
+      "id": "002959",
+      "pedestrians": 0
+    },
+    {
+      "id": "002972",
+      "pedestrians": 0
+    },
+    {
+      "id": "003015",
+      "pedestrians": 0
+    },
+    {
+      "id": "003216",
+      "pedestrians": 0
+    },
+    {
+      "id": "003282",
+      "pedestrians": 1
+    },
+    {
+      "id": "003322",
+      "pedestrians": 0
+    },
+    {
+      "id": "003490",
+      "pedestrians": 1
+    },
+    {
+      "id": "003576",
+      "pedestrians": 1
+    },
+    {
+      "id": "003608",
+      "pedestrians": 2
+    },
+    {
+      "id": "003623",
+      "pedestrians": 0
+    },
+    {
+      "id": "004121",
+      "pedestrians": 0
+    },
+    {
+      "id": "004162",
+      "pedestrians": 0
+    },
+    {
+      "id": "004262",
+      "pedestrians": 0
+    },
+    {
+      "id": "004285",
+      "pedestrians": 0
+    },
+    {
+      "id": "004348",
+      "pedestrians": 0
+    },
+    {
+      "id": "004381",
+      "pedestrians": 0
+    },
+    {
+      "id": "004449",
+      "pedestrians": 1
+    },
+    {
+      "id": "004465",
+      "pedestrians": 0
+    },
+    {
+      "id": "004505",
+      "pedestrians": 0
+    },
+    {
+      "id": "004715",
+      "pedestrians": 0
+    },
+    {
+      "id": "004799",
+      "pedestrians": 0
+    },
+    {
+      "id": "004994",
+      "pedestrians": 0
+    },
+    {
+      "id": "005206",
+      "pedestrians": 0
+    },
+    {
+      "id": "005390",
+      "pedestrians": 0
+    },
+    {
+      "id": "005558",
+      "pedestrians": 0
+    },
+    {
+      "id": "005721",
+      "pedestrians": 0
+    },
+    {
+      "id": "006223",
+      "pedestrians": 0
+    },
+    {
+      "id": "006319",
+      "pedestrians": 0
+    },
+    {
+      "id": "006486",
+      "pedestrians": 2
+    },
+    {
+      "id": "006522",
+      "pedestrians": 2
+    },
+    {
+      "id": "006535",
+      "pedestrians": 0
+    },
+    {
+      "id": "006824",
+      "pedestrians": 0
+    },
+    {
+      "id": "006970",
+      "pedestrians": 0
+    },
+    {
+      "id": "007037",
+      "pedestrians": 0
+    },
+    {
+      "id": "007140",
+      "pedestrians": 0
+    },
+    {
+      "id": "007142",
+      "pedestrians": 0
+    },
+    {
+      "id": "007210",
+      "pedestrians": 0
+    },
+    {
+      "id": "007398",
+      "pedestrians": 0
+    },
+    {
+      "id": "007412",
+      "pedestrians": 6
+    }
+  ]
+}
