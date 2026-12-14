@@ -77,7 +77,7 @@ def write_search(root, result, metadata, search_config):
     columns = ["algorithm", "seed", "trial", *[field.name for field in fields(Evaluation)],
                "eval_seconds", "elapsed_seconds", "cache_hit", "status", "error"]
     with (root / "trials.csv").open("w", newline="", encoding="utf-8") as file:
-        writer = csv.DictWriter(file, fieldnames=columns)
+        writer = csv.DictWriter(file, fieldnames=columns, lineterminator="\n")
         writer.writeheader()
         writer.writerows(result.trials)
     status = "error" if result.error else ("feasible" if result.best else "no_feasible_candidate")

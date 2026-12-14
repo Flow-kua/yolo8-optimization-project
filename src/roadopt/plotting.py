@@ -97,7 +97,7 @@ def build_report(root):
                             **row["evaluation"]})
     columns = list(dict.fromkeys(key for row in records for key in row))
     with (report / "metrics.csv").open("w", newline="", encoding="utf-8") as file:
-        writer = csv.DictWriter(file, fieldnames=columns)
+        writer = csv.DictWriter(file, fieldnames=columns, lineterminator="\n")
         writer.writeheader()
         writer.writerows(records)
     repeats = {}

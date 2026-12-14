@@ -1,0 +1,18 @@
+{
+  "confidence": 0.29925407565641676,
+  "nms_iou": 0.7,
+  "tp": 12,
+  "fp": 11,
+  "fn": 19,
+  "ignored": 2,
+  "images": 60,
+  "ground_truth": 31,
+  "precision": 0.5217391304347826,
+  "recall": 0.3870967741935484,
+  "f1": 0.4444444444444444,
+  "fp_per_image": 0.18333333333333332,
+  "fn_per_image": 0.31666666666666665,
+  "violation": 0.0,
+  "feasible": true,
+  "score": 0.15492957746478872
+}

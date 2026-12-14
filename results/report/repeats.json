@@ -1,0 +1,65 @@
+{
+  "ablation": {
+    "runs": 3,
+    "feasible_runs": 3,
+    "feasible_rate": 1.0,
+    "fp_per_image": {
+      "mean": 0.18888888888888888,
+      "sample_std": 0.02545875386086579
+    },
+    "recall": {
+      "mean": 0.3870967741935484,
+      "sample_std": 0.0
+    },
+    "precision": {
+      "mean": 0.5157312252964427,
+      "sample_std": 0.03313827957632618
+    },
+    "f1": {
+      "mean": 0.44194868723170605,
+      "sample_std": 0.012320448999157914
+    }
+  },
+  "grid": {
+    "runs": 1,
+    "feasible_runs": 1,
+    "feasible_rate": 1.0,
+    "fp_per_image": {
+      "mean": 0.25,
+      "sample_std": null
+    },
+    "recall": {
+      "mean": 0.3870967741935484,
+      "sample_std": null
+    },
+    "precision": {
+      "mean": 0.4444444444444444,
+      "sample_std": null
+    },
+    "f1": {
+      "mean": 0.41379310344827586,
+      "sample_std": null
+    }
+  },
+  "random": {
+    "runs": 3,
+    "feasible_runs": 3,
+    "feasible_rate": 1.0,
+    "fp_per_image": {
+      "mean": 0.18333333333333332,
+      "sample_std": 0.04409585518440985
+    },
+    "recall": {
+      "mean": 0.3870967741935484,
+      "sample_std": 0.0
+    },
+    "precision": {
+      "mean": 0.5261405261405261,
+      "sample_std": 0.05743459383909524
+    },
+    "f1": {
+      "mean": 0.44514042726555136,
+      "sample_std": 0.021310207174669256
+    }
+  }
+}
