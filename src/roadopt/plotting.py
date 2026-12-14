@@ -1,10 +1,12 @@
 """真实叠框、优化曲线和指标表。"""
 import csv
+from math import isclose
 import os
 from pathlib import Path
 from statistics import mean, stdev
 
 from PIL import Image, ImageDraw
+import yaml
 
 from roadopt.io import load_json, save_json
 from roadopt.metrics import Outcome
@@ -82,7 +84,12 @@ def build_report(root):
             axis.step(calls, curve, where="post", label=f"{method}/{seed}")
             lines += 1
         if method == "grid" and rows and all(row["status"] == "ok" for row in rows):
-            heatmap(path / "trials.csv", report / "grid_heatmap.png", plt, np)
+            heatmap(rows, report / "grid_heatmap.png", plt, np)
+            grid_config = yaml.safe_load((path / "config.yaml").read_text())
+            comparable = ("data_sha256", "weights_sha256", "matching_iou", "ignore_coverage")
+            if (baseline and grid_config["recall_min"] == baseline["recall_min"] and
+                    all(grid_config[key] == baseline["provenance"][key] for key in comparable)):
+                threshold_tradeoff(rows, baseline, report / "threshold_tradeoff.png", plt)
     if lines:
         axis.set(xlabel="Objective evaluations", ylabel="Best feasible FP / image",
                  title="Pilot experiment on the optimization split")
@@ -115,9 +122,7 @@ def build_report(root):
     return report
 
 
-def heatmap(source, destination, plt, np):
-    with source.open(newline="") as file:
-        rows = list(csv.DictReader(file))
+def heatmap(rows, destination, plt, np):
     conf = sorted({float(row["confidence"]) for row in rows})
     nms = sorted({float(row["nms_iou"]) for row in rows})
     values = np.full((len(nms), len(conf)), np.nan)
@@ -136,3 +141,37 @@ def heatmap(source, destination, plt, np):
     fig.colorbar(plot, ax=axis, label="FP / image")
     fig.savefig(destination, dpi=160)
     plt.close(fig)
+
+
+def threshold_tradeoff(rows, baseline, destination, plt):
+    b0 = baseline["evaluation"]
+    nms = b0["nms_iou"]
+    fixed_nms = sorted((row for row in rows if isclose(float(row["nms_iou"]), nms, abs_tol=1e-10)),
+                       key=lambda row: float(row["confidence"]))
+    if len(fixed_nms) < 2:
+        return
+    from matplotlib import font_manager, rc_context
+
+    families = {font.name for font in font_manager.fontManager.ttflist}
+    font = next((name for name in ("Noto Sans CJK SC", "Microsoft YaHei", "PingFang SC", "Droid Sans Fallback") if name in families), None)
+    title, x_label, recall_label, fp_label, measures, default, floor = (
+        (f"KITTI 优化集｜固定 NMS IoU = {nms:.2f}", "置信度阈值", "召回率", "每张图误检数",
+         "实测阈值", "默认配置 B0", "试跑召回下限") if font else
+        (f"KITTI optimization split · fixed NMS IoU = {nms:.2f}", "Confidence threshold", "Recall",
+         "False positives / image", "Measured thresholds", "Default B0", "Pilot recall floor")
+    )
+    confidence = [float(row["confidence"]) for row in fixed_nms]
+    with rc_context({"font.family": ["DejaVu Sans", font]} if font else {}):
+        fig, (recall, fp) = plt.subplots(2, 1, figsize=(7.6, 6.0), sharex=True, layout="constrained")
+        fig.suptitle(title)
+        for axis, key, label, color in ((recall, "recall", recall_label, "#41669a"),
+                                        (fp, "fp_per_image", fp_label, "#906036")):
+            axis.plot(confidence, [float(row[key]) for row in fixed_nms], "o-", color=color, label=measures)
+            axis.scatter(b0["confidence"], b0[key], color="#171724", marker="D", s=44, zorder=3, label=default)
+            axis.set_ylabel(label)
+            axis.grid(alpha=0.2)
+        recall.axhline(baseline["recall_min"], color="#b63d57", linestyle="--", label=floor)
+        recall.legend(loc="best", fontsize=8)
+        fp.set_xlabel(x_label)
+        fig.savefig(destination, dpi=160)
+        plt.close(fig)

@@ -11,7 +11,7 @@ from time import perf_counter
 import yaml
 
 from roadopt.cache import save_cache
-from roadopt.dataset import SPLITS, load_split
+from roadopt.dataset import SPLITS, load_split, verify_data
 from roadopt.download import prepare_data
 from roadopt.evaluator import Evaluator, verify_cache
 from roadopt.inference import capture, metadata, setup
@@ -179,6 +179,8 @@ def main():
     data.add_argument("--fetch", choices=SPLITS, nargs="+", default=["dev", "optimization"])
     data.add_argument("--label-zip", type=Path)
     data.add_argument("--image-zip", type=Path)
+    verification = commands.add_parser("verify-data")
+    verification.add_argument("--split", choices=SPLITS, nargs="+", default=["dev", "optimization"])
     for command in ("cache", "baseline", "smoke"):
         job = commands.add_parser(command)
         if command == "cache":
@@ -204,6 +206,7 @@ def main():
     config = load_config(args.config)
     handlers = {
         "check": lambda: check(config),
+        "verify-data": lambda: verify_data(config, args.split),
         "prepare-data": lambda: prepare_data(config, args.fetch, args.label_zip, args.image_zip),
         "cache": lambda: create_cache(config, args.split),
         "baseline": lambda: baseline(config, "optimization", args.official),

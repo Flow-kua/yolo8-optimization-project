@@ -2,7 +2,7 @@
 
 课程小组项目。在公开 COCO 预训练 YOLO11n 上调整置信度和 NMS IoU，目标是在召回率降幅最多 1 个百分点的条件下，减少每张图平均误检数。模型权重固定，整个框架只做推理和后处理实验。
 
-公共框架提供官方 KITTI 原始数据读取、NMS 前候选缓存、官方输出等价性核对、统一 TP/FP/FN 匹配、Grid/Random、固定 NMS 的配对消融、预算及 CSV 日志、真实图片叠框和结果图表。GA、PSO、SA 留给三名成员按同一接口实现。
+公共框架提供官方 KITTI 原始数据读取、NMS 前候选缓存、官方输出等价性核对、统一 TP/FP/FN 匹配、Grid/Random、固定 NMS 的配对消融、预算及 CSV 日志、真实图片叠框和结果图表。团队先审核评价口径和数据，再选择优化算法和分工。
 
 ## 安装
 
@@ -23,16 +23,17 @@
 
     python -m roadopt.cli check
     python -m roadopt.cli prepare-data
+    python -m roadopt.cli verify-data
     python -m roadopt.cli smoke --official
     python -m roadopt.cli cache --split dev
     python -m roadopt.cli cache --split optimization
     python -m roadopt.cli baseline
 
-check 会下载并核对官方模型权重。prepare-data 生成互斥的开发、优化和测试清单，并从 KITTI 官方 ZIP 用 HTTP Range 提取前两组共 120 张原始图像。团队的测试清单也从公开带标签部分抽取。若网络代理不支持分段读取，可手动获取官方档案，再用本地 ZIP。图片档案约 12.6 GB。
+check 下载并核对官方模型权重。prepare-data 优先读取提交在 splits 中的固定图片 ID，从 KITTI 官方 ZIP 分段提取同一批 120 张图。verify-data 对开发集和优化集的清单、图像和标注逐字节计算组合 SHA256，并与本次试跑核对。已有清单保持原样。团队测试集另有独立清单。若代理不支持分段读取，可以指定完整官方 ZIP。
 
     python -m roadopt.cli prepare-data --label-zip /path/data_object_label_2.zip --image-zip /path/data_object_image_2.zip
 
-若网络不稳定，可重试。已成功写入的样本可复用。数据、权重、候选缓存和基于原图的叠框保存在本地。各分割清单、文本指标和不含原图的结果图可进入 Git。
+若网络不稳定，可重试并继续使用已下载的图片。团队复现所需的清单、官方下载脚本、依赖锁和组合 SHA256 随代码管理。数据、权重、候选缓存和原图叠框保存在本地。KITTI 数据版本和许可见官方入口。 [KITTI 官方数据及许可](https://www.cvlibs.net/datasets/kitti/)
 
 | 文件或目录 | 内容 |
 | --- | --- |
@@ -42,7 +43,7 @@ check 会下载并核对官方模型权重。prepare-data 生成互斥的开发�
 | splits | 固定划分清单 |
 | cache | NMS 前候选和对应的验证回执 |
 | results/dev/overlays | 原图叠框，青色真值或 FN，绿色 TP，红色 FP，黄色忽略 |
-| results/report | 指标表、统计、网格热图和收敛曲线 |
+| results/report | 指标表、统计、阈值折中图、网格热图和收敛曲线 |
 
 ## 基线和公平对照
 
@@ -68,6 +69,6 @@ check 会下载并核对官方模型权重。prepare-data 生成互斥的开发�
 - [开发报告](docs/DEVELOPMENT_REPORT.md)
 - [实验协议](docs/EXPERIMENT_PROTOCOL.md)
 - [算法接口](docs/ALGORITHM_API.md)
-- [三人分工](docs/TEAM_GUIDE.md)
+- [团队协作](docs/TEAM_GUIDE.md)
 
 研究参考为道路目标检测项目的预训练基线和阈值误差分析。本项目独立实现公共框架。模型和数据来自官方发布。 [参考仓库](https://github.com/dan-hut88/yolo-road-user-detection/tree/ea9bdb69d61afd8c30526b4e7e51156f142ac255) · [YOLO11](https://docs.ultralytics.com/models/yolo11/) · [KITTI 官方 2D Object Detection](https://www.cvlibs.net/datasets/kitti/eval_object.php?obj_benchmark=2dobject)

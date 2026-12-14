@@ -11,7 +11,7 @@ from zipfile import ZipFile
 
 from tqdm import tqdm
 
-from roadopt.dataset import IMAGE_URL, LABEL_URL, read_kitti, write_splits
+from roadopt.dataset import IMAGE_URL, LABEL_URL, SPLITS, read_kitti, read_manifests, write_splits
 from roadopt.io import project_path, sha256
 
 
@@ -106,6 +106,8 @@ class RemoteArchive(io.RawIOBase):
 
 def prepare_data(config, wanted, label_zip=None, image_zip=None):
     root = project_path(config, "data_dir")
+    splits_dir = project_path(config, "splits_dir")
+    manifests = read_manifests(config) if any((splits_dir / f"{split}.json").exists() for split in SPLITS) else None
     labels = Path(label_zip) if label_zip else root.parent / "kitti-labels.zip"
     if not labels.is_file() and label_zip is None:
         fetch(LABEL_URL, labels)
@@ -123,7 +125,15 @@ def prepare_data(config, wanted, label_zip=None, image_zip=None):
                 counts[label.stem] = len(read_kitti(blob.decode("ascii").splitlines())[0])
     if len(counts) != 7481:
         raise ValueError(f"Expected 7481 official KITTI train labels, got {len(counts)}")
-    ids = write_splits(config, counts, label_hash)
+    if manifests is None:
+        ids = write_splits(config, counts, label_hash)
+    else:
+        ids = {}
+        for split, manifest in manifests.items():
+            rows = manifest["images"]
+            if any(counts.get(row["id"]) != row["pedestrians"] for row in rows):
+                raise ValueError(f"{split}: manifest does not match the official archive labels")
+            ids[split] = [row["id"] for row in rows]
     selected = [key for name in wanted for key in ids[name]]
     paths = [root / "training" / "image_2" / f"{key}.png" for key in selected]
     paths = [path for path in paths if not path.is_file()]

@@ -1,6 +1,6 @@
 # 算法接口
 
-三个待实现模板都在 src/roadopt/algorithms 下。成员完成模板时，移除其中的 TEMPLATE 标记。
+评价口径确认后，团队可以为任意选定算法实现回调。src/roadopt/algorithms 下的现有模板是接口示例。启用其中的实现时，移除该文件的 TEMPLATE 标记。
 
 每个模块提供 run_search(evaluate_fn, search_config, seed)。runner 调用该函数并负责汇总 SearchResult，算法模块不需要返回结果。每次调用 evaluate_fn(c, t) 获得一个不可变 Evaluation，字段包括 TP、FP、FN、Precision、Recall、F1、FP/image、约束违反量、feasible 和 score。可以用 roadopt.objective.rank_key 比较两个 Evaluation。
 

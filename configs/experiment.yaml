@@ -27,3 +27,6 @@ recall_slack: 0.01
 min_baseline_recall: 0.05
 split_seed: 2026
 split_sizes: {dev: 60, optimization: 60, test: 60}
+pilot_data_sha256:
+  dev: c72e591aac077ef7791e53250b5a6bf1c78489996f9349cae8c340fa232c4ba7
+  optimization: 6fb6fa2e1936d2978c75a4cd1720d03e1361eee8eb7b57ad34010a522f9d52f8

@@ -98,8 +98,8 @@ def read_manifests(config):
             raise ValueError(f"Invalid or overlapping manifest: {path}")
         seen.update(ids)
         documents[name] = doc
-    if len({doc["labels_archive_sha256"] for doc in documents.values()}) != 1:
-        raise ValueError("Manifest label revisions differ")
+    if {doc["labels_archive_sha256"] for doc in documents.values()} != {config["labels_sha256"]}:
+        raise ValueError("Manifest label revision differs from the configured official archive")
     return documents
 
 
@@ -122,3 +122,18 @@ def load_split(config, name):
             digest.update(bytes.fromhex(sha256(path)))
         samples.append(Sample(key, image, truth, ignored))
     return samples, digest.hexdigest()
+
+
+def verify_data(config, splits):
+    expected = config.get("pilot_data_sha256", {})
+    verified = {}
+    for split in splits:
+        samples, digest = load_split(config, split)
+        same_as_pilot = digest == expected[split] if split in expected else None
+        if same_as_pilot is False:
+            raise ValueError(f"{split}: data hash {digest} differs from the reference pilot {expected[split]}")
+        verified[split] = {
+            "images": len(samples), "pedestrians": sum(len(sample.ground_truth) for sample in samples),
+            "data_sha256": digest, "matches_pilot": same_as_pilot,
+        }
+    return verified
