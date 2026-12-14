@@ -74,7 +74,7 @@ def metadata(config, data_hash, split):
 def predict_args(config, target, c, t):
     return dict(conf=c, iou=t, classes=[target], device=config["device"],
                 imgsz=config["imgsz"], batch=config["batch"], rect=config["rect"],
-                max_det=config["max_det"], agnostic_nms=False, half=False, augment=False,
+                max_det=config["max_det"], agnostic_nms=False, quantize=32, augment=False,
                 verbose=False, save=False, stream=True)
 
 

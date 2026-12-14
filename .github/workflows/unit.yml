@@ -10,5 +10,10 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
-      - run: python -m pip install numpy==2.2.6 PyYAML==6.0.3 tqdm pytest
-      - run: python -m pytest -q
+          cache: pip
+          cache-dependency-path: requirements-lock.txt
+      - run: python -m pip install -r requirements-lock.txt
+      - run: python -B -m pytest -q -p no:cacheprovider
+        env:
+          YOLO_CONFIG_DIR: .ultralytics
+          YOLO_AUTOINSTALL: "false"
