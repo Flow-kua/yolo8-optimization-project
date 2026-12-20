@@ -1,0 +1,29 @@
+dataset: kitti-2d-object-train
+labels_sha256: 4efc76220d867e1c31bb980bbf8cbc02599f02a9cb4350effa98dbb04aaed880
+data_dir: data/experiment_2000/kitti
+splits_dir: data/experiment_2000/splits
+cache_dir: data/experiment_2000/cache
+results_dir: data/experiment_2000/results
+weights: weights/yolo11n.pt
+weights_url: https://github.com/ultralytics/assets/releases/download/v8.3.0/yolo11n.pt
+weights_sha256: 0ebbc80d4a7680d14987a577cd21342b65ecfd94632bd9a8da63ae6417644ee1
+ultralytics_version: 8.4.174
+device: cpu
+threads: 4
+imgsz: 640
+rect: false
+batch: 1
+max_det: 300
+baseline: {confidence: 0.25, nms_iou: 0.7}
+search:
+  confidence: [0.05, 0.60]
+  nms_iou: [0.30, 0.80]
+  budget: 36
+  grid_shape: [6, 6]
+  seeds: [42, 43, 44]
+matching_iou: 0.50
+ignore_coverage: 0.50
+recall_slack: 0.01
+min_baseline_recall: 0.05
+split_seed: 2026
+split_sizes: {dev: 200, optimization: 1400, test: 400}
