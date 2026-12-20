@@ -2,7 +2,7 @@ from dataclasses import replace
 
 import pytest
 
-from roadopt.algorithms import ga, grid, pso, random_search, sa
+from roadopt.algorithms import bayesian, ga, grid, pso, random_search, sa
 from roadopt.dataset import make_splits
 from roadopt.metrics import Counts, summarize
 from roadopt.objective import evaluate_objective, rank_key
@@ -83,7 +83,17 @@ def test_infeasible_run_never_returns_best():
     assert result.best is None
 
 
-@pytest.mark.parametrize("module", [ga, pso, sa])
+@pytest.mark.parametrize("module", [pso, sa])
 def test_member_templates_are_deliberately_unimplemented(module):
     with pytest.raises(NotImplementedError):
         module.run_search(None, CONFIG, 42)
+
+
+@pytest.mark.parametrize("module", [ga, bayesian])
+def test_optimizer_budget_and_rank(module):
+    config = dict(CONFIG, recall_min=0.6)
+    result = run_search(module.__name__, module.run_search, evaluate, config, 42)
+    assert result.error is None
+    assert len(result.trials) == config["budget"]
+    assert result.best.feasible
+    assert result.best.confidence == min(t["confidence"] for t in result.trials)

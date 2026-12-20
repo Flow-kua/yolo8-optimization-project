@@ -50,3 +50,9 @@ ultralytics-thop==2.2.5
 ultralytics==8.4.174
 unicodedata2==18.0.0
 urllib3==2.8.0
+
+# Gaussian process and constrained expected improvement
+scipy==1.15.3
+scikit-learn==1.6.1
+joblib==1.5.1
+threadpoolctl==3.6.0

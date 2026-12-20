@@ -59,6 +59,7 @@ def build_report(root):
         raise ValueError("No real trials found. Run grid, random or ablation first.")
     report = root / "report"
     report.mkdir(parents=True, exist_ok=True)
+    efficiency = []
     records = []
     baseline = load_json(root / "baseline.json") if (root / "baseline.json").is_file() else None
     if baseline:
@@ -74,6 +75,23 @@ def build_report(root):
         calls, curve = [], []
         with (path / "trials.csv").open(newline="") as file:
             rows = list(csv.DictReader(file))
+        # 每行对应一次运行。没有可行解时保留空值。
+        valid = [r for r in rows if r["status"] == "ok" and r["feasible"] == "True"]
+        base = baseline["evaluation"] if baseline else None
+        meta = yaml.safe_load((path / "config.yaml").read_text(encoding="utf-8"))
+        keys = ("data_sha256", "weights_sha256", "matching_iou", "ignore_coverage")
+        comparable_run = (base and best and meta["recall_min"] == baseline["recall_min"]
+                          and all(meta[k] == baseline["provenance"][k] for k in keys))
+        efficiency.append({
+            "method": method, "seed": seed, "status": run["status"],
+            "evaluations": len(rows), "seconds": run["seconds"],
+            "feasible_ratio": len(valid) / len(rows) if rows else None,
+            "first_feasible": valid[0]["trial"] if valid else None,
+            "best_fp_image": best["fp_per_image"] if best else None,
+            "recall_drop_pp": 100 * (base["recall"] - best["recall"]) if comparable_run else None,
+            "fp_reduction_pct": (100 * (1 - best["fp_per_image"] / base["fp_per_image"])
+                                 if comparable_run and base["fp_per_image"] else None),
+        })
         for trial in rows:
             if trial["status"] == "ok" and trial["feasible"] == "True":
                 fp = float(trial["fp_per_image"])
@@ -119,6 +137,10 @@ def build_report(root):
             repeat[metric] = {"mean": mean(data) if data else None, "sample_std": stdev(data) if len(data) > 1 else None}
         repeats[method] = repeat
     save_json(report / "repeats.json", repeats)
+    with (report / "efficiency.csv").open("w", newline="", encoding="utf-8") as f:
+        writer = csv.DictWriter(f, fieldnames=list(efficiency[0]))
+        writer.writeheader()
+        writer.writerows(efficiency)
     return report
 
 
