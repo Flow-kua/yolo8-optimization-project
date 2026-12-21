@@ -10,4 +10,5 @@ __pycache__/
 /.ultralytics/
 /.mplconfig/
 /results/**/overlays/
+/results/report/presentation/
 *.partial

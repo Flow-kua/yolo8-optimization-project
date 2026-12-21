@@ -63,6 +63,12 @@ check 下载并核对官方模型权重。prepare-data 优先读取提交在 spl
     python -m roadopt.cli test --locked-params results/locked_params.json
     python -m roadopt.cli report
 
+## 课堂展示图
+
+在已准备好搜索记录的项目根目录运行 `python present.py`，2000 张版本用 `python present.py --large`。只生成统计图可加 `--charts-only`。脚本独立读取已有日志，使用本机中文字体，不启动搜索或独立测试。原有 report 命令也会附带生成展示图。
+
+打开 `results/report/presentation/` 或 `data/experiment_2000/results/report/presentation/`。重复生成会新建时间子目录，请以终端打印的位置为准。优先看 01 效果、02 收敛和 04 实例。[图表口径、答辩和案例选择](docs/PRESENTATION.md)
+
 ## 阅读材料
 
 - [可行性报告](docs/FEASIBILITY.md)

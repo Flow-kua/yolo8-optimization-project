@@ -45,7 +45,7 @@ def overlay_examples(matches, path, limit=8):
         image.save(path / f"{image_id}.png")
 
 
-def build_report(root):
+def build_report(root, config=None):
     root = Path(root)
     os.environ.setdefault("MPLCONFIGDIR", str(root.parent / ".mplconfig"))
     import matplotlib
@@ -141,6 +141,14 @@ def build_report(root):
         writer = csv.DictWriter(f, fieldnames=list(efficiency[0]))
         writer.writeheader()
         writer.writerows(efficiency)
+    if config is not None:
+        import warnings
+        from roadopt.presentation import build_presentation
+        # 组员可能只带搜索日志、没有中文字体或开发集。原报告仍可独立使用。
+        try:
+            build_presentation(config)
+        except (OSError, ValueError, RuntimeError, ImportError) as exc:
+            warnings.warn(f"原报告已生成，展示报告未完成。请用 present.py 检查：{exc}", stacklevel=2)
     return report
 
 

@@ -76,7 +76,7 @@ def search():
         args = SimpleNamespace(algorithm=method, seed=seed, budget=None, grid_shape=None, official=False)
         print(cli.run_candidate_search(cfg, args), flush=True)
         completed(method, seed)
-    cli.build_report(results)
+    cli.build_report(results, cfg)
 
 
 def final():
@@ -89,7 +89,7 @@ def final():
         cli.freeze(cfg, runs)
     prepare(["test"])
     cli.final_test(cfg, lock)
-    cli.build_report(results)
+    cli.build_report(results, cfg)
 
 
 if __name__ == "__main__":
@@ -110,6 +110,6 @@ if __name__ == "__main__":
     elif step == "search":
         search()
     elif step == "report":
-        cli.build_report(results)
+        cli.build_report(results, cfg)
     elif step == "final":
         final()

@@ -215,7 +215,7 @@ def main():
         "smoke": lambda: baseline(config, "dev", args.official),
         "search": lambda: run_candidate_search(config, args),
         "ablation": lambda: run_candidate_search(config, args),
-        "report": lambda: {"report": str(build_report(project_path(config, "results_dir")))},
+        "report": lambda: {"report": str(build_report(project_path(config, "results_dir"), config))},
         "lock": lambda: freeze(config, args.runs),
         "test": lambda: final_test(config, args.locked_params),
     }
