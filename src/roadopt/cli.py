@@ -81,7 +81,7 @@ def run_candidate_search(config, cli):
     module_name = 'random_search' if name in {'random', 'ablation'} else name
     module = import_module(f'roadopt.algorithms.{module_name}')
     # 调用模板时直接暴露未实现状态，避免无意义地加载模型和数据。
-    if name in {"ga", "pso", "sa"} and getattr(module, "TEMPLATE", False):
+    if name in {"ga", "bayesian", "pso", "sa"} and getattr(module, "TEMPLATE", False):
         module.run_search(None, {}, cli.seed)
     evaluator = Evaluator(config, "optimization", cli.official)
     search_config = dict(config["search"])
@@ -108,6 +108,8 @@ def run_candidate_search(config, cli):
     if not b0["baseline_recall_minimum_met"]:
         raise ValueError("Baseline recall too low. Diagnose before optimization.")
     recall_min = max(0.0, b0["evaluation"]["recall"] - config["recall_slack"])
+    if name == "bayesian":
+        search_config["recall_min"] = recall_min
     result = run_search(name, module.run_search, lambda c, t: evaluator.evaluate(c, t, recall_min), search_config, cli.seed)
     output = root / name / str(cli.seed)
     write_search(output, result, {**provenance, "recall_min": recall_min}, search_config)
@@ -126,7 +128,7 @@ def freeze(config, sources):
         raise ValueError("Run the current eligible optimization baseline before freezing parameters")
     runs = [{"id": "B0", **config["baseline"]}]
     for source in sources:
-        if source.parent.name not in {"grid", "random", "ablation", "ga", "pso", "sa"}:
+        if source.parent.name not in {"grid", "random", "ablation", "ga", "bayesian", "pso", "sa"}:
             raise ValueError(f"Supply results/<algorithm>/<seed> directories: {source}")
         record = load_json(source / "best_params.json")
         run_config = yaml.safe_load((source / "config.yaml").read_text())
@@ -190,7 +192,7 @@ def main():
     for name in ("search", "ablation"):
         job = commands.add_parser(name)
         if name == "search":
-            job.add_argument("--algorithm", choices=("grid", "random", "ga", "pso", "sa"), required=True)
+            job.add_argument("--algorithm", choices=("grid", "random", "ga", "bayesian", "pso", "sa"), required=True)
         else:
             job.set_defaults(algorithm="ablation")
         job.add_argument("--budget", type=int)
