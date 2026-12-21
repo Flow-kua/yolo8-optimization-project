@@ -1,0 +1,1610 @@
+{
+  "dataset": "kitti-2d-object-train",
+  "split": "test",
+  "seed": 2026,
+  "labels_url": "https://s3.eu-central-1.amazonaws.com/avg-kitti/data_object_label_2.zip",
+  "images_url": "https://s3.eu-central-1.amazonaws.com/avg-kitti/data_object_image_2.zip",
+  "labels_archive_sha256": "4efc76220d867e1c31bb980bbf8cbc02599f02a9cb4350effa98dbb04aaed880",
+  "images": [
+    {
+      "id": "000007",
+      "pedestrians": 0
+    },
+    {
+      "id": "000022",
+      "pedestrians": 0
+    },
+    {
+      "id": "000030",
+      "pedestrians": 0
+    },
+    {
+      "id": "000047",
+      "pedestrians": 0
+    },
+    {
+      "id": "000069",
+      "pedestrians": 0
+    },
+    {
+      "id": "000085",
+      "pedestrians": 1
+    },
+    {
+      "id": "000125",
+      "pedestrians": 0
+    },
+    {
+      "id": "000200",
+      "pedestrians": 1
+    },
+    {
+      "id": "000208",
+      "pedestrians": 1
+    },
+    {
+      "id": "000222",
+      "pedestrians": 0
+    },
+    {
+      "id": "000259",
+      "pedestrians": 0
+    },
+    {
+      "id": "000264",
+      "pedestrians": 1
+    },
+    {
+      "id": "000298",
+      "pedestrians": 1
+    },
+    {
+      "id": "000313",
+      "pedestrians": 0
+    },
+    {
+      "id": "000329",
+      "pedestrians": 1
+    },
+    {
+      "id": "000344",
+      "pedestrians": 0
+    },
+    {
+      "id": "000359",
+      "pedestrians": 0
+    },
+    {
+      "id": "000399",
+      "pedestrians": 0
+    },
+    {
+      "id": "000401",
+      "pedestrians": 3
+    },
+    {
+      "id": "000449",
+      "pedestrians": 0
+    },
+    {
+      "id": "000455",
+      "pedestrians": 0
+    },
+    {
+      "id": "000495",
+      "pedestrians": 0
+    },
+    {
+      "id": "000507",
+      "pedestrians": 0
+    },
+    {
+      "id": "000540",
+      "pedestrians": 0
+    },
+    {
+      "id": "000542",
+      "pedestrians": 0
+    },
+    {
+      "id": "000544",
+      "pedestrians": 0
+    },
+    {
+      "id": "000555",
+      "pedestrians": 0
+    },
+    {
+      "id": "000572",
+      "pedestrians": 0
+    },
+    {
+      "id": "000578",
+      "pedestrians": 0
+    },
+    {
+      "id": "000584",
+      "pedestrians": 0
+    },
+    {
+      "id": "000635",
+      "pedestrians": 0
+    },
+    {
+      "id": "000670",
+      "pedestrians": 0
+    },
+    {
+      "id": "000671",
+      "pedestrians": 1
+    },
+    {
+      "id": "000693",
+      "pedestrians": 0
+    },
+    {
+      "id": "000694",
+      "pedestrians": 0
+    },
+    {
+      "id": "000698",
+      "pedestrians": 0
+    },
+    {
+      "id": "000708",
+      "pedestrians": 0
+    },
+    {
+      "id": "000718",
+      "pedestrians": 10
+    },
+    {
+      "id": "000737",
+      "pedestrians": 0
+    },
+    {
+      "id": "000758",
+      "pedestrians": 0
+    },
+    {
+      "id": "000881",
+      "pedestrians": 0
+    },
+    {
+      "id": "000903",
+      "pedestrians": 0
+    },
+    {
+      "id": "000913",
+      "pedestrians": 0
+    },
+    {
+      "id": "000927",
+      "pedestrians": 0
+    },
+    {
+      "id": "000931",
+      "pedestrians": 2
+    },
+    {
+      "id": "000964",
+      "pedestrians": 10
+    },
+    {
+      "id": "000976",
+      "pedestrians": 0
+    },
+    {
+      "id": "000981",
+      "pedestrians": 0
+    },
+    {
+      "id": "001086",
+      "pedestrians": 0
+    },
+    {
+      "id": "001097",
+      "pedestrians": 0
+    },
+    {
+      "id": "001114",
+      "pedestrians": 1
+    },
+    {
+      "id": "001117",
+      "pedestrians": 0
+    },
+    {
+      "id": "001148",
+      "pedestrians": 1
+    },
+    {
+      "id": "001206",
+      "pedestrians": 0
+    },
+    {
+      "id": "001225",
+      "pedestrians": 1
+    },
+    {
+      "id": "001239",
+      "pedestrians": 0
+    },
+    {
+      "id": "001243",
+      "pedestrians": 0
+    },
+    {
+      "id": "001253",
+      "pedestrians": 0
+    },
+    {
+      "id": "001254",
+      "pedestrians": 0
+    },
+    {
+      "id": "001263",
+      "pedestrians": 1
+    },
+    {
+      "id": "001268",
+      "pedestrians": 0
+    },
+    {
+      "id": "001287",
+      "pedestrians": 0
+    },
+    {
+      "id": "001288",
+      "pedestrians": 0
+    },
+    {
+      "id": "001307",
+      "pedestrians": 2
+    },
+    {
+      "id": "001321",
+      "pedestrians": 0
+    },
+    {
+      "id": "001332",
+      "pedestrians": 0
+    },
+    {
+      "id": "001375",
+      "pedestrians": 0
+    },
+    {
+      "id": "001385",
+      "pedestrians": 0
+    },
+    {
+      "id": "001387",
+      "pedestrians": 0
+    },
+    {
+      "id": "001407",
+      "pedestrians": 1
+    },
+    {
+      "id": "001423",
+      "pedestrians": 1
+    },
+    {
+      "id": "001425",
+      "pedestrians": 0
+    },
+    {
+      "id": "001447",
+      "pedestrians": 0
+    },
+    {
+      "id": "001477",
+      "pedestrians": 1
+    },
+    {
+      "id": "001492",
+      "pedestrians": 0
+    },
+    {
+      "id": "001546",
+      "pedestrians": 0
+    },
+    {
+      "id": "001565",
+      "pedestrians": 0
+    },
+    {
+      "id": "001569",
+      "pedestrians": 0
+    },
+    {
+      "id": "001607",
+      "pedestrians": 0
+    },
+    {
+      "id": "001621",
+      "pedestrians": 0
+    },
+    {
+      "id": "001637",
+      "pedestrians": 0
+    },
+    {
+      "id": "001640",
+      "pedestrians": 4
+    },
+    {
+      "id": "001644",
+      "pedestrians": 2
+    },
+    {
+      "id": "001658",
+      "pedestrians": 0
+    },
+    {
+      "id": "001665",
+      "pedestrians": 1
+    },
+    {
+      "id": "001676",
+      "pedestrians": 1
+    },
+    {
+      "id": "001705",
+      "pedestrians": 0
+    },
+    {
+      "id": "001718",
+      "pedestrians": 0
+    },
+    {
+      "id": "001743",
+      "pedestrians": 0
+    },
+    {
+      "id": "001790",
+      "pedestrians": 2
+    },
+    {
+      "id": "001835",
+      "pedestrians": 1
+    },
+    {
+      "id": "001841",
+      "pedestrians": 0
+    },
+    {
+      "id": "001856",
+      "pedestrians": 0
+    },
+    {
+      "id": "001885",
+      "pedestrians": 0
+    },
+    {
+      "id": "001898",
+      "pedestrians": 0
+    },
+    {
+      "id": "001901",
+      "pedestrians": 0
+    },
+    {
+      "id": "001913",
+      "pedestrians": 0
+    },
+    {
+      "id": "001928",
+      "pedestrians": 0
+    },
+    {
+      "id": "001940",
+      "pedestrians": 1
+    },
+    {
+      "id": "001985",
+      "pedestrians": 0
+    },
+    {
+      "id": "001996",
+      "pedestrians": 0
+    },
+    {
+      "id": "002013",
+      "pedestrians": 0
+    },
+    {
+      "id": "002034",
+      "pedestrians": 0
+    },
+    {
+      "id": "002049",
+      "pedestrians": 0
+    },
+    {
+      "id": "002077",
+      "pedestrians": 0
+    },
+    {
+      "id": "002135",
+      "pedestrians": 0
+    },
+    {
+      "id": "002164",
+      "pedestrians": 1
+    },
+    {
+      "id": "002173",
+      "pedestrians": 0
+    },
+    {
+      "id": "002181",
+      "pedestrians": 1
+    },
+    {
+      "id": "002186",
+      "pedestrians": 0
+    },
+    {
+      "id": "002203",
+      "pedestrians": 0
+    },
+    {
+      "id": "002225",
+      "pedestrians": 0
+    },
+    {
+      "id": "002271",
+      "pedestrians": 1
+    },
+    {
+      "id": "002277",
+      "pedestrians": 0
+    },
+    {
+      "id": "002307",
+      "pedestrians": 1
+    },
+    {
+      "id": "002340",
+      "pedestrians": 0
+    },
+    {
+      "id": "002407",
+      "pedestrians": 0
+    },
+    {
+      "id": "002439",
+      "pedestrians": 0
+    },
+    {
+      "id": "002450",
+      "pedestrians": 0
+    },
+    {
+      "id": "002453",
+      "pedestrians": 0
+    },
+    {
+      "id": "002461",
+      "pedestrians": 0
+    },
+    {
+      "id": "002523",
+      "pedestrians": 0
+    },
+    {
+      "id": "002540",
+      "pedestrians": 0
+    },
+    {
+      "id": "002566",
+      "pedestrians": 0
+    },
+    {
+      "id": "002583",
+      "pedestrians": 9
+    },
+    {
+      "id": "002603",
+      "pedestrians": 0
+    },
+    {
+      "id": "002632",
+      "pedestrians": 0
+    },
+    {
+      "id": "002634",
+      "pedestrians": 2
+    },
+    {
+      "id": "002662",
+      "pedestrians": 0
+    },
+    {
+      "id": "002703",
+      "pedestrians": 1
+    },
+    {
+      "id": "002719",
+      "pedestrians": 0
+    },
+    {
+      "id": "002739",
+      "pedestrians": 1
+    },
+    {
+      "id": "002743",
+      "pedestrians": 0
+    },
+    {
+      "id": "002769",
+      "pedestrians": 1
+    },
+    {
+      "id": "002788",
+      "pedestrians": 0
+    },
+    {
+      "id": "002808",
+      "pedestrians": 0
+    },
+    {
+      "id": "002812",
+      "pedestrians": 0
+    },
+    {
+      "id": "002822",
+      "pedestrians": 4
+    },
+    {
+      "id": "002836",
+      "pedestrians": 0
+    },
+    {
+      "id": "002838",
+      "pedestrians": 0
+    },
+    {
+      "id": "002881",
+      "pedestrians": 1
+    },
+    {
+      "id": "002906",
+      "pedestrians": 1
+    },
+    {
+      "id": "002909",
+      "pedestrians": 0
+    },
+    {
+      "id": "002933",
+      "pedestrians": 2
+    },
+    {
+      "id": "002934",
+      "pedestrians": 0
+    },
+    {
+      "id": "002939",
+      "pedestrians": 1
+    },
+    {
+      "id": "002949",
+      "pedestrians": 0
+    },
+    {
+      "id": "002951",
+      "pedestrians": 0
+    },
+    {
+      "id": "002960",
+      "pedestrians": 0
+    },
+    {
+      "id": "002962",
+      "pedestrians": 1
+    },
+    {
+      "id": "002986",
+      "pedestrians": 1
+    },
+    {
+      "id": "003000",
+      "pedestrians": 0
+    },
+    {
+      "id": "003016",
+      "pedestrians": 0
+    },
+    {
+      "id": "003022",
+      "pedestrians": 0
+    },
+    {
+      "id": "003031",
+      "pedestrians": 0
+    },
+    {
+      "id": "003054",
+      "pedestrians": 1
+    },
+    {
+      "id": "003062",
+      "pedestrians": 0
+    },
+    {
+      "id": "003073",
+      "pedestrians": 0
+    },
+    {
+      "id": "003148",
+      "pedestrians": 0
+    },
+    {
+      "id": "003165",
+      "pedestrians": 0
+    },
+    {
+      "id": "003189",
+      "pedestrians": 0
+    },
+    {
+      "id": "003205",
+      "pedestrians": 0
+    },
+    {
+      "id": "003229",
+      "pedestrians": 9
+    },
+    {
+      "id": "003242",
+      "pedestrians": 0
+    },
+    {
+      "id": "003270",
+      "pedestrians": 0
+    },
+    {
+      "id": "003274",
+      "pedestrians": 0
+    },
+    {
+      "id": "003283",
+      "pedestrians": 0
+    },
+    {
+      "id": "003284",
+      "pedestrians": 0
+    },
+    {
+      "id": "003315",
+      "pedestrians": 1
+    },
+    {
+      "id": "003337",
+      "pedestrians": 0
+    },
+    {
+      "id": "003345",
+      "pedestrians": 0
+    },
+    {
+      "id": "003348",
+      "pedestrians": 0
+    },
+    {
+      "id": "003354",
+      "pedestrians": 0
+    },
+    {
+      "id": "003361",
+      "pedestrians": 0
+    },
+    {
+      "id": "003364",
+      "pedestrians": 0
+    },
+    {
+      "id": "003393",
+      "pedestrians": 4
+    },
+    {
+      "id": "003409",
+      "pedestrians": 0
+    },
+    {
+      "id": "003415",
+      "pedestrians": 0
+    },
+    {
+      "id": "003436",
+      "pedestrians": 0
+    },
+    {
+      "id": "003454",
+      "pedestrians": 6
+    },
+    {
+      "id": "003540",
+      "pedestrians": 3
+    },
+    {
+      "id": "003549",
+      "pedestrians": 0
+    },
+    {
+      "id": "003556",
+      "pedestrians": 1
+    },
+    {
+      "id": "003566",
+      "pedestrians": 0
+    },
+    {
+      "id": "003596",
+      "pedestrians": 0
+    },
+    {
+      "id": "003615",
+      "pedestrians": 0
+    },
+    {
+      "id": "003635",
+      "pedestrians": 0
+    },
+    {
+      "id": "003641",
+      "pedestrians": 1
+    },
+    {
+      "id": "003651",
+      "pedestrians": 0
+    },
+    {
+      "id": "003665",
+      "pedestrians": 0
+    },
+    {
+      "id": "003669",
+      "pedestrians": 0
+    },
+    {
+      "id": "003674",
+      "pedestrians": 0
+    },
+    {
+      "id": "003704",
+      "pedestrians": 0
+    },
+    {
+      "id": "003710",
+      "pedestrians": 0
+    },
+    {
+      "id": "003724",
+      "pedestrians": 0
+    },
+    {
+      "id": "003740",
+      "pedestrians": 5
+    },
+    {
+      "id": "003748",
+      "pedestrians": 0
+    },
+    {
+      "id": "003759",
+      "pedestrians": 5
+    },
+    {
+      "id": "003781",
+      "pedestrians": 0
+    },
+    {
+      "id": "003809",
+      "pedestrians": 0
+    },
+    {
+      "id": "003821",
+      "pedestrians": 0
+    },
+    {
+      "id": "003866",
+      "pedestrians": 0
+    },
+    {
+      "id": "003867",
+      "pedestrians": 0
+    },
+    {
+      "id": "003878",
+      "pedestrians": 0
+    },
+    {
+      "id": "003902",
+      "pedestrians": 0
+    },
+    {
+      "id": "003916",
+      "pedestrians": 0
+    },
+    {
+      "id": "003919",
+      "pedestrians": 0
+    },
+    {
+      "id": "003947",
+      "pedestrians": 1
+    },
+    {
+      "id": "003955",
+      "pedestrians": 2
+    },
+    {
+      "id": "003963",
+      "pedestrians": 1
+    },
+    {
+      "id": "003977",
+      "pedestrians": 0
+    },
+    {
+      "id": "003978",
+      "pedestrians": 0
+    },
+    {
+      "id": "003981",
+      "pedestrians": 1
+    },
+    {
+      "id": "004023",
+      "pedestrians": 0
+    },
+    {
+      "id": "004027",
+      "pedestrians": 3
+    },
+    {
+      "id": "004028",
+      "pedestrians": 8
+    },
+    {
+      "id": "004115",
+      "pedestrians": 0
+    },
+    {
+      "id": "004120",
+      "pedestrians": 0
+    },
+    {
+      "id": "004122",
+      "pedestrians": 0
+    },
+    {
+      "id": "004125",
+      "pedestrians": 1
+    },
+    {
+      "id": "004132",
+      "pedestrians": 0
+    },
+    {
+      "id": "004136",
+      "pedestrians": 1
+    },
+    {
+      "id": "004189",
+      "pedestrians": 0
+    },
+    {
+      "id": "004192",
+      "pedestrians": 1
+    },
+    {
+      "id": "004204",
+      "pedestrians": 0
+    },
+    {
+      "id": "004241",
+      "pedestrians": 0
+    },
+    {
+      "id": "004275",
+      "pedestrians": 0
+    },
+    {
+      "id": "004282",
+      "pedestrians": 0
+    },
+    {
+      "id": "004334",
+      "pedestrians": 0
+    },
+    {
+      "id": "004339",
+      "pedestrians": 0
+    },
+    {
+      "id": "004342",
+      "pedestrians": 0
+    },
+    {
+      "id": "004344",
+      "pedestrians": 0
+    },
+    {
+      "id": "004392",
+      "pedestrians": 0
+    },
+    {
+      "id": "004395",
+      "pedestrians": 0
+    },
+    {
+      "id": "004417",
+      "pedestrians": 9
+    },
+    {
+      "id": "004445",
+      "pedestrians": 0
+    },
+    {
+      "id": "004461",
+      "pedestrians": 0
+    },
+    {
+      "id": "004472",
+      "pedestrians": 1
+    },
+    {
+      "id": "004483",
+      "pedestrians": 1
+    },
+    {
+      "id": "004494",
+      "pedestrians": 0
+    },
+    {
+      "id": "004506",
+      "pedestrians": 0
+    },
+    {
+      "id": "004519",
+      "pedestrians": 0
+    },
+    {
+      "id": "004536",
+      "pedestrians": 7
+    },
+    {
+      "id": "004537",
+      "pedestrians": 0
+    },
+    {
+      "id": "004559",
+      "pedestrians": 0
+    },
+    {
+      "id": "004583",
+      "pedestrians": 7
+    },
+    {
+      "id": "004588",
+      "pedestrians": 2
+    },
+    {
+      "id": "004606",
+      "pedestrians": 0
+    },
+    {
+      "id": "004649",
+      "pedestrians": 0
+    },
+    {
+      "id": "004664",
+      "pedestrians": 0
+    },
+    {
+      "id": "004682",
+      "pedestrians": 0
+    },
+    {
+      "id": "004717",
+      "pedestrians": 2
+    },
+    {
+      "id": "004724",
+      "pedestrians": 1
+    },
+    {
+      "id": "004725",
+      "pedestrians": 0
+    },
+    {
+      "id": "004736",
+      "pedestrians": 0
+    },
+    {
+      "id": "004744",
+      "pedestrians": 0
+    },
+    {
+      "id": "004750",
+      "pedestrians": 0
+    },
+    {
+      "id": "004761",
+      "pedestrians": 0
+    },
+    {
+      "id": "004776",
+      "pedestrians": 0
+    },
+    {
+      "id": "004787",
+      "pedestrians": 0
+    },
+    {
+      "id": "004824",
+      "pedestrians": 0
+    },
+    {
+      "id": "004934",
+      "pedestrians": 0
+    },
+    {
+      "id": "004947",
+      "pedestrians": 0
+    },
+    {
+      "id": "004951",
+      "pedestrians": 0
+    },
+    {
+      "id": "004976",
+      "pedestrians": 2
+    },
+    {
+      "id": "004983",
+      "pedestrians": 10
+    },
+    {
+      "id": "004999",
+      "pedestrians": 0
+    },
+    {
+      "id": "005043",
+      "pedestrians": 1
+    },
+    {
+      "id": "005059",
+      "pedestrians": 9
+    },
+    {
+      "id": "005083",
+      "pedestrians": 0
+    },
+    {
+      "id": "005109",
+      "pedestrians": 0
+    },
+    {
+      "id": "005118",
+      "pedestrians": 0
+    },
+    {
+      "id": "005138",
+      "pedestrians": 0
+    },
+    {
+      "id": "005141",
+      "pedestrians": 0
+    },
+    {
+      "id": "005151",
+      "pedestrians": 0
+    },
+    {
+      "id": "005160",
+      "pedestrians": 0
+    },
+    {
+      "id": "005169",
+      "pedestrians": 0
+    },
+    {
+      "id": "005172",
+      "pedestrians": 1
+    },
+    {
+      "id": "005188",
+      "pedestrians": 0
+    },
+    {
+      "id": "005192",
+      "pedestrians": 0
+    },
+    {
+      "id": "005244",
+      "pedestrians": 0
+    },
+    {
+      "id": "005255",
+      "pedestrians": 0
+    },
+    {
+      "id": "005326",
+      "pedestrians": 0
+    },
+    {
+      "id": "005347",
+      "pedestrians": 0
+    },
+    {
+      "id": "005382",
+      "pedestrians": 0
+    },
+    {
+      "id": "005385",
+      "pedestrians": 0
+    },
+    {
+      "id": "005402",
+      "pedestrians": 0
+    },
+    {
+      "id": "005407",
+      "pedestrians": 0
+    },
+    {
+      "id": "005410",
+      "pedestrians": 0
+    },
+    {
+      "id": "005432",
+      "pedestrians": 0
+    },
+    {
+      "id": "005460",
+      "pedestrians": 0
+    },
+    {
+      "id": "005466",
+      "pedestrians": 0
+    },
+    {
+      "id": "005472",
+      "pedestrians": 10
+    },
+    {
+      "id": "005485",
+      "pedestrians": 0
+    },
+    {
+      "id": "005495",
+      "pedestrians": 3
+    },
+    {
+      "id": "005501",
+      "pedestrians": 0
+    },
+    {
+      "id": "005529",
+      "pedestrians": 0
+    },
+    {
+      "id": "005542",
+      "pedestrians": 0
+    },
+    {
+      "id": "005590",
+      "pedestrians": 0
+    },
+    {
+      "id": "005618",
+      "pedestrians": 0
+    },
+    {
+      "id": "005703",
+      "pedestrians": 0
+    },
+    {
+      "id": "005713",
+      "pedestrians": 0
+    },
+    {
+      "id": "005750",
+      "pedestrians": 0
+    },
+    {
+      "id": "005754",
+      "pedestrians": 0
+    },
+    {
+      "id": "005765",
+      "pedestrians": 0
+    },
+    {
+      "id": "005823",
+      "pedestrians": 0
+    },
+    {
+      "id": "005830",
+      "pedestrians": 0
+    },
+    {
+      "id": "005838",
+      "pedestrians": 3
+    },
+    {
+      "id": "005850",
+      "pedestrians": 0
+    },
+    {
+      "id": "005865",
+      "pedestrians": 0
+    },
+    {
+      "id": "005875",
+      "pedestrians": 0
+    },
+    {
+      "id": "005896",
+      "pedestrians": 0
+    },
+    {
+      "id": "005914",
+      "pedestrians": 0
+    },
+    {
+      "id": "005927",
+      "pedestrians": 0
+    },
+    {
+      "id": "005934",
+      "pedestrians": 1
+    },
+    {
+      "id": "005944",
+      "pedestrians": 0
+    },
+    {
+      "id": "005951",
+      "pedestrians": 0
+    },
+    {
+      "id": "005953",
+      "pedestrians": 0
+    },
+    {
+      "id": "005961",
+      "pedestrians": 0
+    },
+    {
+      "id": "005985",
+      "pedestrians": 2
+    },
+    {
+      "id": "005987",
+      "pedestrians": 0
+    },
+    {
+      "id": "006011",
+      "pedestrians": 3
+    },
+    {
+      "id": "006024",
+      "pedestrians": 2
+    },
+    {
+      "id": "006029",
+      "pedestrians": 1
+    },
+    {
+      "id": "006061",
+      "pedestrians": 0
+    },
+    {
+      "id": "006137",
+      "pedestrians": 0
+    },
+    {
+      "id": "006154",
+      "pedestrians": 0
+    },
+    {
+      "id": "006157",
+      "pedestrians": 0
+    },
+    {
+      "id": "006187",
+      "pedestrians": 0
+    },
+    {
+      "id": "006190",
+      "pedestrians": 2
+    },
+    {
+      "id": "006202",
+      "pedestrians": 0
+    },
+    {
+      "id": "006204",
+      "pedestrians": 0
+    },
+    {
+      "id": "006211",
+      "pedestrians": 1
+    },
+    {
+      "id": "006222",
+      "pedestrians": 1
+    },
+    {
+      "id": "006237",
+      "pedestrians": 0
+    },
+    {
+      "id": "006240",
+      "pedestrians": 1
+    },
+    {
+      "id": "006241",
+      "pedestrians": 0
+    },
+    {
+      "id": "006313",
+      "pedestrians": 1
+    },
+    {
+      "id": "006315",
+      "pedestrians": 0
+    },
+    {
+      "id": "006349",
+      "pedestrians": 0
+    },
+    {
+      "id": "006368",
+      "pedestrians": 0
+    },
+    {
+      "id": "006369",
+      "pedestrians": 0
+    },
+    {
+      "id": "006381",
+      "pedestrians": 1
+    },
+    {
+      "id": "006399",
+      "pedestrians": 0
+    },
+    {
+      "id": "006403",
+      "pedestrians": 0
+    },
+    {
+      "id": "006405",
+      "pedestrians": 0
+    },
+    {
+      "id": "006425",
+      "pedestrians": 0
+    },
+    {
+      "id": "006439",
+      "pedestrians": 0
+    },
+    {
+      "id": "006480",
+      "pedestrians": 1
+    },
+    {
+      "id": "006500",
+      "pedestrians": 0
+    },
+    {
+      "id": "006507",
+      "pedestrians": 0
+    },
+    {
+      "id": "006509",
+      "pedestrians": 0
+    },
+    {
+      "id": "006516",
+      "pedestrians": 0
+    },
+    {
+      "id": "006518",
+      "pedestrians": 0
+    },
+    {
+      "id": "006524",
+      "pedestrians": 0
+    },
+    {
+      "id": "006553",
+      "pedestrians": 0
+    },
+    {
+      "id": "006601",
+      "pedestrians": 0
+    },
+    {
+      "id": "006609",
+      "pedestrians": 0
+    },
+    {
+      "id": "006646",
+      "pedestrians": 0
+    },
+    {
+      "id": "006696",
+      "pedestrians": 0
+    },
+    {
+      "id": "006723",
+      "pedestrians": 0
+    },
+    {
+      "id": "006728",
+      "pedestrians": 4
+    },
+    {
+      "id": "006735",
+      "pedestrians": 0
+    },
+    {
+      "id": "006744",
+      "pedestrians": 2
+    },
+    {
+      "id": "006770",
+      "pedestrians": 0
+    },
+    {
+      "id": "006791",
+      "pedestrians": 0
+    },
+    {
+      "id": "006804",
+      "pedestrians": 1
+    },
+    {
+      "id": "006833",
+      "pedestrians": 0
+    },
+    {
+      "id": "006875",
+      "pedestrians": 0
+    },
+    {
+      "id": "006885",
+      "pedestrians": 0
+    },
+    {
+      "id": "006910",
+      "pedestrians": 2
+    },
+    {
+      "id": "006915",
+      "pedestrians": 0
+    },
+    {
+      "id": "006921",
+      "pedestrians": 0
+    },
+    {
+      "id": "006939",
+      "pedestrians": 0
+    },
+    {
+      "id": "006979",
+      "pedestrians": 0
+    },
+    {
+      "id": "006988",
+      "pedestrians": 0
+    },
+    {
+      "id": "006998",
+      "pedestrians": 0
+    },
+    {
+      "id": "007015",
+      "pedestrians": 0
+    },
+    {
+      "id": "007078",
+      "pedestrians": 0
+    },
+    {
+      "id": "007082",
+      "pedestrians": 0
+    },
+    {
+      "id": "007087",
+      "pedestrians": 0
+    },
+    {
+      "id": "007095",
+      "pedestrians": 0
+    },
+    {
+      "id": "007116",
+      "pedestrians": 0
+    },
+    {
+      "id": "007174",
+      "pedestrians": 0
+    },
+    {
+      "id": "007179",
+      "pedestrians": 4
+    },
+    {
+      "id": "007214",
+      "pedestrians": 0
+    },
+    {
+      "id": "007236",
+      "pedestrians": 0
+    },
+    {
+      "id": "007242",
+      "pedestrians": 0
+    },
+    {
+      "id": "007261",
+      "pedestrians": 0
+    },
+    {
+      "id": "007277",
+      "pedestrians": 0
+    },
+    {
+      "id": "007294",
+      "pedestrians": 0
+    },
+    {
+      "id": "007325",
+      "pedestrians": 0
+    },
+    {
+      "id": "007334",
+      "pedestrians": 1
+    },
+    {
+      "id": "007340",
+      "pedestrians": 0
+    },
+    {
+      "id": "007373",
+      "pedestrians": 0
+    },
+    {
+      "id": "007400",
+      "pedestrians": 0
+    },
+    {
+      "id": "007411",
+      "pedestrians": 0
+    },
+    {
+      "id": "007433",
+      "pedestrians": 0
+    },
+    {
+      "id": "007435",
+      "pedestrians": 0
+    },
+    {
+      "id": "007438",
+      "pedestrians": 0
+    }
+  ]
+}

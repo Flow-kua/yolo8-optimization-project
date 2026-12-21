@@ -1,0 +1,53 @@
+{
+  "split": "dev",
+  "data_sha256": "385322577ed577230bff3d6b26edc2a3a88a5acd3b7d60216fcc9f8746260011",
+  "run": "bayesian/42",
+  "baseline": {
+    "confidence": 0.25,
+    "nms_iou": 0.7
+  },
+  "params": {
+    "confidence": 0.24038538134453624,
+    "nms_iou": 0.3395090140965264
+  },
+  "cases": {
+    "improvement": {
+      "image_id": "004268",
+      "before": {
+        "tp": 7,
+        "fp": 3,
+        "fn": 2
+      },
+      "after": {
+        "tp": 7,
+        "fp": 1,
+        "fn": 2
+      },
+      "window_xyxy": [
+        274.7412499999999,
+        0,
+        1053.1287499999999,
+        370
+      ]
+    },
+    "limitation": {
+      "image_id": "007412",
+      "before": {
+        "tp": 2,
+        "fp": 2,
+        "fn": 4
+      },
+      "after": {
+        "tp": 2,
+        "fp": 3,
+        "fn": 4
+      },
+      "window_xyxy": [
+        220.6783393859863,
+        0,
+        1006.0912956237793,
+        374
+      ]
+    }
+  }
+}

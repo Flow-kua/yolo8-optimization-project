@@ -1,0 +1,97 @@
+{
+  "recall_min": 0.5427522935779816,
+  "optimization_sha256": "2be393a0f19945f21f13ab1f75c524a820ece27190cea0d5e05f997242145709",
+  "weights_sha256": "0ebbc80d4a7680d14987a577cd21342b65ecfd94632bd9a8da63ae6417644ee1",
+  "test_manifest_sha256": "24bcc13c48a41319e4d23e30dee3699dfcb1e0c1cf39caccd9e4a2f40c4f4a93",
+  "protocol": {
+    "matching_iou": 0.5,
+    "ignore_coverage": 0.5,
+    "recall_slack": 0.01,
+    "imgsz": 640,
+    "rect": false,
+    "batch": 1,
+    "max_det": 300
+  },
+  "runs": [
+    {
+      "id": "B0",
+      "confidence": 0.25,
+      "nms_iou": 0.7
+    },
+    {
+      "id": "random/42",
+      "confidence": 0.2371377840848955,
+      "nms_iou": 0.5328616529335175
+    },
+    {
+      "id": "random/43",
+      "confidence": 0.2128878809616242,
+      "nms_iou": 0.461153770941822
+    },
+    {
+      "id": "random/44",
+      "confidence": 0.22936592993927296,
+      "nms_iou": 0.4440431489906144
+    },
+    {
+      "id": "ga/42",
+      "confidence": 0.2321699124453972,
+      "nms_iou": 0.5539455544439309
+    },
+    {
+      "id": "ga/43",
+      "confidence": 0.2261323159612753,
+      "nms_iou": 0.5525447386608994
+    },
+    {
+      "id": "ga/44",
+      "confidence": 0.25335328238283294,
+      "nms_iou": 0.554454542238723
+    },
+    {
+      "id": "bayesian/42",
+      "confidence": 0.24038538134453624,
+      "nms_iou": 0.3395090140965264
+    },
+    {
+      "id": "bayesian/43",
+      "confidence": 0.25368394935426,
+      "nms_iou": 0.538713465743242
+    },
+    {
+      "id": "bayesian/44",
+      "confidence": 0.24699627085907455,
+      "nms_iou": 0.4402137362932433
+    },
+    {
+      "id": "pso/42",
+      "confidence": 0.23702934049812807,
+      "nms_iou": 0.62865151647432
+    },
+    {
+      "id": "pso/43",
+      "confidence": 0.24445141025019207,
+      "nms_iou": 0.5120016968820837
+    },
+    {
+      "id": "pso/44",
+      "confidence": 0.24967489908908602,
+      "nms_iou": 0.5689809744829586
+    },
+    {
+      "id": "sa/42",
+      "confidence": 0.29188044820507464,
+      "nms_iou": 0.7480295618928179
+    },
+    {
+      "id": "sa/43",
+      "confidence": 0.2667896346074906,
+      "nms_iou": 0.6816205562716569
+    },
+    {
+      "id": "sa/44",
+      "confidence": 0.3002362059963414,
+      "nms_iou": 0.7871265212550075
+    }
+  ]
+}

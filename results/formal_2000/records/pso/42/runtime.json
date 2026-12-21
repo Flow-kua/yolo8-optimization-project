@@ -1,0 +1,9 @@
+{
+  "status": "feasible",
+  "error": null,
+  "seconds": 18.21946549799941,
+  "calls": 36,
+  "cache_hits": 0,
+  "budget_rejections": 0,
+  "distinct_successful_candidates": 36
+}

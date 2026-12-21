@@ -1,0 +1,7 @@
+{
+  "status": "feasible",
+  "params": {
+    "confidence": 0.2128878809616242,
+    "nms_iou": 0.461153770941822
+  }
+}
