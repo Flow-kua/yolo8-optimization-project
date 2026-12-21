@@ -8,15 +8,15 @@ ROOT = Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT / "src"))
 
 from roadopt import cli
-from roadopt.algorithms import ga, bayesian
+from importlib import import_module
 from roadopt.dataset import verify_data
 from roadopt.io import load_config, load_json, save_json, project_path
+from roadopt.reporting import read_runs
 
 cfg = load_config(ROOT / "configs/experiment_2000.yaml")
 results = project_path(cfg, "results_dir")
 lock = results / "locked_params.json"
-jobs = [(method, seed) for method in ("grid", "random", "ga", "bayesian", "ablation")
-        for seed in cfg["search"]["seeds"] if method != "grid" or seed == 42]
+jobs = [(method, seed) for method in cfg["methods"] for seed in cfg["search"]["seeds"]]
 
 
 def check():
@@ -26,13 +26,16 @@ def check():
             raise ValueError(f"目录与默认实验重复：{key}")
     if cfg["split_sizes"] != dict(dev=200, optimization=1400, test=400):
         raise ValueError("请检查数据划分")
-    if getattr(ga, "TEMPLATE", False):
-        raise RuntimeError("请先合入 GA 和 BO 代码")
+    for method in cfg["methods"]:
+        module = import_module("roadopt.algorithms." + ("random_search" if method == "random" else method))
+        if getattr(module, "TEMPLATE", False) or not callable(getattr(module, "run_search", None)):
+            raise RuntimeError(f"未实现 {method}")
     print(cfg["split_sizes"], len(jobs), "次搜索", results)
 
 
 def prepare(splits):
-    cli.prepare_data(cfg, splits)
+    labels = ROOT / "data/kitti-labels.zip"
+    cli.prepare_data(cfg, splits, label_zip=labels if labels.is_file() else None)
     info = verify_data(cfg, splits)
     for split, details in info.items():
         path = results / f"{split}_data.json"
@@ -50,8 +53,6 @@ def completed(method, seed):
     saved = load_config(folder / "config.yaml")
     b0 = load_json(results / "baseline.json")
     expected = dict(cfg["search"])
-    if method == "ablation":
-        expected["fixed_nms_iou"] = cfg["baseline"]["nms_iou"]
     if method == "bayesian":
         expected["recall_min"] = b0["recall_min"]
     if (runtime["status"] not in ("feasible", "no_feasible_candidate")
@@ -82,11 +83,19 @@ def search():
 def final():
     if (results / "test.json").exists():
         raise RuntimeError("已经完成独立测试")
+    records, notes = read_runs(results, cfg, load_json(results / "baseline.json"))
+    if notes or {(r.method, r.seed) for r in records} != set(jobs):
+        raise RuntimeError(f"搜索记录未通过核对，不能锁定：{notes}")
     runs = [results / m / str(s) for m, s in jobs if completed(m, s)]
     if not runs:
         raise ValueError("没有可行结果")
     if not lock.exists():
         cli.freeze(cfg, runs)
+    expected = [{"id": "B0", **cfg["baseline"]}]
+    expected.extend({"id": f"{r.method}/{r.seed}", **{k: r.best[k] for k in cfg["baseline"]}}
+                    for r in records if r.best)
+    if sorted(load_json(lock)["runs"], key=lambda r: r["id"]) != sorted(expected, key=lambda r: r["id"]):
+        raise ValueError("锁定参数和优化集记录不一致")
     prepare(["test"])
     cli.final_test(cfg, lock)
     cli.build_report(results, cfg)

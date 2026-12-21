@@ -1,4 +1,6 @@
 dataset: kitti-2d-object-train
+protocol_version: formal-2000-v1
+methods: [random, ga, bayesian, pso, sa]
 labels_sha256: 4efc76220d867e1c31bb980bbf8cbc02599f02a9cb4350effa98dbb04aaed880
 data_dir: data/experiment_2000/kitti
 splits_dir: data/experiment_2000/splits

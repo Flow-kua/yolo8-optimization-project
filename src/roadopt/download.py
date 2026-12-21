@@ -5,11 +5,13 @@ import io
 from pathlib import Path
 import re
 from shutil import copyfileobj
+from threading import local
 import time
-from urllib.request import Request, urlopen
+from urllib.request import urlopen
 from zipfile import ZipFile
 
 from tqdm import tqdm
+import requests
 
 from roadopt.dataset import IMAGE_URL, LABEL_URL, SPLITS, read_kitti, read_manifests, write_splits
 from roadopt.io import project_path, sha256
@@ -33,6 +35,7 @@ class RemoteArchive(io.RawIOBase):
 
     def __init__(self, url):
         super().__init__()
+        self.worker = local()
         self.url = url
         self.block = lru_cache(maxsize=8)(self._block)
         _, self.size = self._range("bytes=-1")
@@ -41,14 +44,16 @@ class RemoteArchive(io.RawIOBase):
     def _range(self, interval):
         # 让中间缓存区分 Range，避免从缓存收到其他区间的旧响应。
         suffix = "&" if "?" in self.url else "?"
-        request = Request(f"{self.url}{suffix}roadopt={interval[6:]}",
-                          headers={"Range": interval, "Accept-Encoding": "identity"})
-        for attempt in range(3):
+        if not hasattr(self.worker, "session"):
+            self.worker.session = requests.Session()
+        for attempt in range(5):
             try:
-                with urlopen(request, timeout=25) as response:
+                with self.worker.session.get(f"{self.url}{suffix}roadopt={interval[6:]}",
+                        headers={"Range": interval, "Accept-Encoding": "identity"},
+                        stream=True, timeout=(15, 60)) as response:
                     match = re.fullmatch(r"bytes (\d+)-(\d+)/(\d+)", response.headers.get("Content-Range", ""))
-                    if response.status != 206 or not match:
-                        raise OSError(f"Expected HTTP 206 with Content-Range for {interval}")
+                    if response.status_code != 206 or not match:
+                        raise OSError(f"HTTP {response.status_code}: expected partial content for {interval}")
                     start, end, size = map(int, match.groups())
                     if interval == "bytes=-1":
                         expected = (size - 1, size - 1)
@@ -56,12 +61,12 @@ class RemoteArchive(io.RawIOBase):
                         expected = tuple(map(int, interval[6:].split("-")))
                     if (start, end) != expected:
                         raise OSError(f"Range mismatch: {expected} versus {(start, end)}")
-                    data = response.read(end - start + 2)
+                    data = response.content
                     if len(data) != end - start + 1:
                         raise OSError("Truncated ZIP range")
                     return data, size
             except OSError:
-                if attempt == 2:
+                if attempt == 4:
                     raise
                 time.sleep(attempt + 1)
 
@@ -91,6 +96,13 @@ class RemoteArchive(io.RawIOBase):
 
     def read(self, size=-1):
         end = self.size if size < 0 else min(self.size, self.position + size)
+        window = getattr(self.worker, "window", None)
+        if window:
+            start, data = window
+            if start <= self.position <= end <= start + len(data):
+                result = data[self.position-start:end-start]
+                self.position = end
+                return result
         output = bytearray()
         while self.position < end:
             index, offset = divmod(self.position, self.block_size)
@@ -100,6 +112,8 @@ class RemoteArchive(io.RawIOBase):
         return bytes(output)
 
     def close(self):
+        if hasattr(self.worker, "session"):
+            self.worker.session.close()
         self.block.cache_clear()
         super().close()
 
@@ -121,7 +135,10 @@ def prepare_data(config, wanted, label_zip=None, image_zip=None):
                 blob = archive.read(name)
                 label = root / name
                 label.parent.mkdir(parents=True, exist_ok=True)
-                label.write_bytes(blob)
+                if not label.exists():
+                    label.write_bytes(blob)
+                elif label.read_bytes() != blob:
+                    raise ValueError(f"Local label differs from archive: {label}")
                 counts[label.stem] = len(read_kitti(blob.decode("ascii").splitlines())[0])
     if len(counts) != 7481:
         raise ValueError(f"Expected 7481 official KITTI train labels, got {len(counts)}")
@@ -136,25 +153,35 @@ def prepare_data(config, wanted, label_zip=None, image_zip=None):
             ids[split] = [row["id"] for row in rows]
     selected = [key for name in wanted for key in ids[name]]
     paths = [root / "training" / "image_2" / f"{key}.png" for key in selected]
+    local_images = config["_root"] / "data/kitti/training/image_2"
+    for path in paths:
+        cached = local_images / path.name
+        if not path.exists() and cached.is_file():
+            path.parent.mkdir(parents=True, exist_ok=True)
+            with path.open("xb") as stream:
+                stream.write(cached.read_bytes())
     paths = [path for path in paths if not path.is_file()]
     if paths:
-        with tqdm(total=len(paths), desc="KITTI labeled images", unit="image") as progress:
-            workers = 8
-            with ThreadPoolExecutor(max_workers=workers) as pool:
-                jobs = [pool.submit(extract_images, paths[i::workers], root, image_zip, progress)
-                        for i in range(workers) if paths[i::workers]]
-                for job in jobs:
-                    job.result()
+        source = Path(image_zip).open("rb") if image_zip else RemoteArchive(IMAGE_URL)
+        with source, ZipFile(source) as archive, tqdm(total=len(paths), desc="KITTI", unit="image", mininterval=5) as progress:
+            def extract(path):
+                info = archive.getinfo(path.relative_to(root).as_posix())
+                if isinstance(source, RemoteArchive):
+                    # 在 ZipFile 的读锁外并发取整张图；由 ZipFile 解析本地头并验证 CRC。
+                    start = info.header_offset
+                    end = min(source.size-1, start + info.compress_size + 1024)
+                    data, length = source._range(f"bytes={start}-{end}")
+                    if length != source.size:
+                        raise OSError("Archive length changed")
+                    source.worker.window = start, data
+                blob = archive.read(info)
+                path.parent.mkdir(parents=True, exist_ok=True)
+                partial = path.with_suffix(".partial")
+                partial.write_bytes(blob)
+                partial.replace(path)
+                progress.update()
+
+            with ThreadPoolExecutor(max_workers=20) as pool:
+                for _ in pool.map(extract, paths):
+                    pass
     return {name: len(values) for name, values in ids.items()}
-
-
-def extract_images(paths, root, image_zip, progress):
-    source = Path(image_zip).open("rb") if image_zip else RemoteArchive(IMAGE_URL)
-    with source, ZipFile(source) as archive:
-        for path in paths:
-            blob = archive.read(path.relative_to(root).as_posix())
-            path.parent.mkdir(parents=True, exist_ok=True)
-            partial = path.with_suffix(".partial")
-            partial.write_bytes(blob)
-            partial.replace(path)
-            progress.update()

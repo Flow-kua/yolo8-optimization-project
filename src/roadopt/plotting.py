@@ -55,6 +55,8 @@ def build_report(root, config=None):
     import numpy as np
 
     scenarios = sorted((path.parent for path in root.glob("*/*/trials.csv")))
+    if config and "methods" in config:
+        scenarios = [path for path in scenarios if path.parent.name in config["methods"]]
     if not scenarios:
         raise ValueError("No real trials found. Run grid, random or ablation first.")
     report = root / "report"

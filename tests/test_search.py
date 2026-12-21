@@ -84,12 +84,16 @@ def test_infeasible_run_never_returns_best():
 
 
 @pytest.mark.parametrize("module", [pso, sa])
-def test_member_templates_are_deliberately_unimplemented(module):
-    with pytest.raises(NotImplementedError):
-        module.run_search(None, CONFIG, 42)
+@pytest.mark.parametrize("budget", [1, 7, 36])
+def test_optimizers_reproducible_with_partial_generation(module, budget):
+    def history():
+        result = run_search(module.__name__, module.run_search, evaluate, dict(CONFIG, budget=budget), 42)
+        assert not result.error and len(result.trials) == budget
+        return [(row["confidence"], row["nms_iou"]) for row in result.trials]
+    assert history() == history()
 
 
-@pytest.mark.parametrize("module", [ga, bayesian])
+@pytest.mark.parametrize("module", [ga, bayesian, pso, sa])
 def test_optimizer_budget_and_rank(module):
     config = dict(CONFIG, recall_min=0.6)
     result = run_search(module.__name__, module.run_search, evaluate, config, 42)
@@ -97,3 +101,13 @@ def test_optimizer_budget_and_rank(module):
     assert len(result.trials) == config["budget"]
     assert result.best.feasible
     assert result.best.confidence == min(t["confidence"] for t in result.trials)
+
+
+def test_equal_initialization_for_adaptive_methods():
+    config = dict(CONFIG, budget=6, recall_min=.6)
+    histories = []
+    for module in (ga, bayesian, sa, pso):
+        r = run_search(module.__name__, module.run_search, evaluate, config, 43)
+        assert not r.error
+        histories.append([(t["confidence"], t["nms_iou"]) for t in r.trials])
+    assert all(h == histories[0] for h in histories)

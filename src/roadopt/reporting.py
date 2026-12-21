@@ -47,6 +47,8 @@ def read_runs(root, cfg, baseline):
     for file in sorted(Path(root).glob("*/*/trials.csv")):
         folder = file.parent
         method = folder.parent.name
+        if "methods" in cfg and method not in cfg["methods"]:
+            continue
         key = f"{method}/{folder.name}"
         if not folder.name.isdigit() or int(folder.name) not in expected["seeds"]:
             notes.append(f"{key} 种子不在当前协议中")
